@@ -18,6 +18,7 @@ Car Price Prediction - Gabriel ESTEVES
 import pandas as pd
 import numpy as np
 import os
+import pickle
 import matplotlib.pyplot as plt
 import seaborn as sns
 from sklearn.model_selection import train_test_split
@@ -119,6 +120,11 @@ X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_
 # ============================================
 model = xgb.XGBRegressor(n_estimators=100, learning_rate=0.05, max_depth=4, random_state=42)
 model.fit(X_train, y_train)
+
+
+# Enregistrement du modèle
+with open('model.pkl', 'wb') as file:
+    pickle.dump(model, file)
 
 # Prédictions
 y_pred = model.predict(X_test)
